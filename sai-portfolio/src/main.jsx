@@ -352,7 +352,6 @@ function App() {
         <nav className="side-tabs" aria-label="Notebook sections">
           {tabs.map(([id, label, style]) => <button type="button" key={id} className={style + (section === id ? " active" : "")} onClick={() => navigate(id)}>{label}</button>)}
         </nav>
-        <SpiralBinding className="outer-binding" />
       </div>
 
       <div className="mobile-tabs" aria-label="Notebook sections">
