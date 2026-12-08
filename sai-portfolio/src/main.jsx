@@ -343,7 +343,7 @@ function App() {
       setActiveProject(project);
       setIsTurning(false);
       timerRef.current = null;
-    }, 720);
+    }, 660);
   };
 
   const openProject = project => turnTo("work", project, "next");
