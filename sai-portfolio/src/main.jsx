@@ -163,7 +163,10 @@ function PageFooter({ number, label }) {
 function CoverSpread({ onWork }) {
   return <>
     <section className="paper-page left-page cover-left">
-      <div className="page-topline"><span>SKETCHBOOK Nº 14</span><span>BENGALURU, INDIA</span></div>
+      <div className="page-topline cover-page-meta">
+        <span>SKETCHBOOK Nº 14</span>
+        <span>BENGALURU, INDIA</span>
+      </div>
       <div className="cover-profile">
         <div className="portrait-frame">
           <img src="/sai-portrait.webp" alt="Hand-drawn portrait of Sai Bharadwaja" />
@@ -173,31 +176,45 @@ function CoverSpread({ onWork }) {
         <div className="cover-intro">
           <span className="hand-note">← me, on a good day</span>
           <h1>Sai<br /><strong>Bharadwaja</strong></h1>
-          <span className="highlight-label">Electronics & Computer Engineering</span>
+          <span className="highlight-label">Electronics &amp; Computer Engineering</span>
           <p>Building practical solutions with AI, software and embedded systems.</p>
-          <span className="cover-location"><MapPin size={12} /> Bengaluru, India</span>
+          <span className="cover-location"><MapPin size={13} /> Bengaluru, India</span>
         </div>
       </div>
-      <div className="cover-email"><Mail size={13} /><a href={"mailto:" + EMAIL}>{EMAIL}</a></div>
+      <div className="cover-email">
+        <Mail size={15} />
+        <a href={"mailto:" + EMAIL}>{EMAIL}</a>
+      </div>
       <PageFooter number="01" label="THE COVER" />
       <div className="paper-corner" aria-hidden="true" />
     </section>
+
     <section className="paper-page right-page cover-right">
-      <div className="page-topline"><span>PERSONAL ARCHIVE</span><span>OPEN EDITION · 2026</span></div>
+      <div className="page-topline cover-page-meta">
+        <span>PERSONAL ARCHIVE</span>
+        <span>OPEN EDITION · 2026</span>
+      </div>
       <div className="cover-doodle" aria-hidden="true">
-        <div className="doodle-envelope">✉</div>
+        <div className="doodle-envelope-sticker">
+          <svg viewBox="0 0 180 150" role="presentation">
+            <path d="M18 29 Q18 22 26 22 H151 Q160 22 160 31 V119 Q160 127 151 127 H26 Q18 127 18 119Z" fill="#ffe45c" stroke="#28251f" strokeWidth="5"/>
+            <path d="M22 36 L89 83 L156 36 M22 118 L69 77 M156 118 L110 77" fill="none" stroke="#28251f" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M143 128 L165 143 L159 126" fill="#28251f"/>
+          </svg>
+        </div>
         <div className="doodle-spark">✳</div>
-        <div className="doodle-wave">⌁</div>
+        <svg className="doodle-wave" viewBox="0 0 320 58" role="presentation">
+          <path d="M5 30 C45 -5 85 -5 125 30 S205 65 245 30 S285 -5 315 24" fill="none" stroke="#28251f" strokeWidth="5" strokeLinecap="round"/>
+        </svg>
       </div>
       <p className="cover-count">7 projects live<br />in this sketchbook</p>
-      <button className="ink-button" onClick={onWork}>Open the work <ArrowUpRight size={15} /></button>
-      <div className="cover-hint">drag or click the corner ↘<br />or use the tabs on your keyboard</div>
+      <button className="ink-button" onClick={onWork}>Open the work <ArrowUpRight size={16} /></button>
+      <div className="cover-hint">drag or click the corner ↘<br />or use the tabs or arrow keys</div>
       <PageFooter number="01" label="WELCOME TO MY WORK" />
       <div className="paper-corner" aria-hidden="true" />
     </section>
   </>;
 }
-
 function AboutSpread() {
   return <>
     <section className="paper-page left-page">
