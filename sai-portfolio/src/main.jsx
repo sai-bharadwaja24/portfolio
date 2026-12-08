@@ -19,72 +19,126 @@ const projects = [
   {
     no: "01", category: "MACHINE LEARNING", title: "Job Industry Recommendation System",
     short: "Predicts suitable job-industry categories from skills, interests and certification details.",
-    overview: "A machine-learning recommendation pipeline that uses a learner's skills, areas of interest and certification-course information to suggest a suitable job-industry category with a probability score.",
-    problem: "Career choices can be difficult to narrow down when a learner has a mixed set of skills, interests and certifications.",
-    solution: "Text features are prepared with TF-IDF and combined with encoded and scaled fields. Class imbalance is addressed with SMOTE before comparing classification approaches.",
-    contribution: "Built the feature-preparation and model-comparison workflow, tested multiple classifiers and explored hyperparameter tuning with GridSearchCV and RandomizedSearchCV.",
+    overview: "A machine-learning recommendation pipeline that turns a learner's skills, areas of interest and certification-course information into a suggested job-industry category. The output includes a probability score so the recommendation is easier to interpret than a category label alone.",
+    problem: "A learner may have a combination of technical skills, interests and course certifications, but it can be difficult to connect that information to a broad industry direction. The goal is to organise those profile details and use them as inputs to a consistent classification workflow.",
+    solution: "The text fields are prepared with TF-IDF so skills, interests and certification titles can contribute useful features. Categorical information is encoded and numeric features are scaled. SMOTE is used to address class imbalance, after which multiple classification approaches are compared and tuned.",
+    features: [
+      "Combines skills, areas of interest and certification-course information",
+      "Uses TF-IDF to convert profile text into machine-readable features",
+      "Applies encoding, scaling and SMOTE as part of model preparation",
+      "Compares classifiers including Random Forest, Logistic Regression, Decision Tree, SVM, KNN, XGBoost and CatBoost",
+      "Returns a predicted industry category with a probability score",
+      "Explores GridSearchCV and RandomizedSearchCV for model tuning"
+    ],
+    flow: ["Skills + interests", "Text features", "Classifier comparison", "Industry prediction"],
     stack: ["Python", "Pandas", "Scikit-learn", "TF-IDF", "SMOTE", "Random Forest", "XGBoost", "CatBoost"],
-    mark: "ML", color: "peach", repo: null
+    mark: "ML", color: "peach", image: "/projects/job-industry.svg", imageAlt: "Illustration of skills and interests flowing into a machine-learning industry recommendation model", repo: null
   },
   {
     no: "02", category: "MACHINE LEARNING", title: "Job Title Recommendation System",
     short: "Recommends job titles with probability scores using a text-based ML workflow.",
-    overview: "A text-based machine-learning system that predicts relevant job titles and returns confidence percentages.",
-    problem: "A long list of job titles can make it difficult to identify roles aligned with a learner's skills and profile.",
-    solution: "The workflow vectorises job-title text with TF-IDF and encodes labels before fitting a classification model.",
-    contribution: "Implemented text preprocessing, label encoding, model training and probability-based output.",
+    overview: "A text-based machine-learning project that predicts suitable job titles and provides probability scores for its predictions. It focuses on turning job-title text into features that a classification model can learn from.",
+    problem: "Job-title data is textual and can contain many distinct labels. A recommendation workflow needs to represent that text in a consistent numerical format and map model predictions back to readable job-title labels.",
+    solution: "The job-title text is vectorised using TF-IDF. Labels are converted into model-friendly numeric values with LabelEncoder, and the prepared features are used in a classification workflow that produces probability-based predictions.",
+    features: [
+      "Processes job-title text as the model input",
+      "Uses TF-IDF vectorisation to represent text features",
+      "Encodes target job-title labels for classification",
+      "Produces job-title predictions with probability scores",
+      "Keeps the output mapped to readable job-title labels"
+    ],
+    flow: ["Job-title text", "TF-IDF vectors", "Classification model", "Predicted title + score"],
     stack: ["Python", "Pandas", "Scikit-learn", "TF-IDF", "Label Encoding"],
-    mark: "AI", color: "blue", repo: null
+    mark: "AI", color: "blue", image: "/projects/job-title.svg", imageAlt: "Illustration of text being analysed and matched to suggested job-title cards", repo: null
   },
   {
     no: "03", category: "INDUSTRIAL IOT", title: "Modbus RTU Real-Time Monitor",
     short: "Monitors Schneider Electric Conzerv EM6400 energy meters over RS-485.",
-    overview: "A real-time industrial monitoring application for Schneider Electric Conzerv EM6400 energy meters over RS-485 using Modbus RTU.",
-    problem: "Electrical readings from multiple meters need to be collected, stored and presented in a way that can be monitored continuously.",
-    solution: "A Node.js and Express service polls Modbus registers, distributes live readings through Socket.IO and stores readings in SQLite.",
-    contribution: "Implemented serial communication, register parsing, multi-slave polling, persistent readings and the real-time dashboard.",
+    overview: "A real-time industrial monitoring application for Schneider Electric Conzerv EM6400 energy meters. It communicates over an RS-485 serial connection using Modbus RTU, collects electrical readings, streams updates to a web interface and stores readings in SQLite for later review.",
+    problem: "Readings from industrial energy meters need to be collected repeatedly and presented in one place. Manual checks make it harder to observe changing electrical parameters and compare readings over time, particularly when several Modbus slave devices are being polled.",
+    solution: "A Node.js and Express backend communicates with the meters through the serial port and Modbus RTU. It reads configured registers, parses the returned values and polls multiple slave IDs. Socket.IO sends live readings to the browser, while SQLite stores timestamped records for historical views.",
+    features: [
+      "Communicates with Schneider Electric Conzerv EM6400 meters over RS-485",
+      "Uses Modbus RTU register reads and configurable slave polling",
+      "Collects electrical values such as voltage, current, power, power factor, energy and frequency",
+      "Streams live readings to the web interface with Socket.IO",
+      "Stores readings in SQLite for historical tracking",
+      "Separates serial acquisition, server handling and browser visualisation"
+    ],
+    flow: ["EM6400 meter", "RS-485 / Modbus RTU", "Node.js + Socket.IO", "SQLite + dashboard"],
     stack: ["Node.js", "Express", "Socket.IO", "Modbus RTU", "RS-485", "SQLite", "SerialPort"],
-    mark: "RTU", color: "green", repo: "https://github.com/sai-bharadwaja24/real-time-modbus-rtu-monitor"
+    mark: "RTU", color: "green", image: "/projects/modbus-monitor.svg", imageAlt: "Illustration of an EM6400 energy meter connected to a backend and live monitoring dashboard", repo: "https://github.com/sai-bharadwaja24/real-time-modbus-rtu-monitor"
   },
   {
     no: "04", category: "EMBEDDED SYSTEMS", title: "Smart Access Control on Raspberry Pi",
     short: "Face-detection access workflow with dashboard-assisted approval and real-time event logging.",
-    overview: "A Raspberry Pi smart-access prototype using camera-based face detection and a dashboard-assisted decision flow for visitors.",
-    problem: "Unknown visitors need a clear review and approval path before a door can be unlocked.",
-    solution: "OpenCV handles face detection, Firestore stores event logs, and a web dashboard lets an authorised user accept or reject a visitor. The Pi responds through the servo or relay and buzzer workflow.",
-    contribution: "Integrated the camera workflow, Firestore logging, dashboard decision flow and physical access-control components.",
-    stack: ["Raspberry Pi 4B", "Python", "OpenCV", "Firebase Firestore", "Servo", "Buzzer"],
-    mark: "PI", color: "yellow", repo: null
+    overview: "A Raspberry Pi 4B access-control prototype that combines camera-based face detection with a web-dashboard decision workflow. Detection events are recorded in Firebase Firestore, and a dashboard user can review an unknown visitor before the physical access-control hardware responds.",
+    problem: "A camera detecting an unfamiliar visitor should not automatically unlock a door. The system needs a review step, a way to record the event and a clear response path for accepting or rejecting the visitor.",
+    solution: "OpenCV performs face detection on the Raspberry Pi. Event details and image data are logged to Firestore, and a web dashboard presents the event for review. The Pi listens for the dashboard decision and drives the servo or relay to control the lock; a buzzer provides an alert for rejected access. A vibration sensor is also part of the prototype.",
+    features: [
+      "Runs the camera and access workflow on a Raspberry Pi 4B",
+      "Uses OpenCV for face detection",
+      "Logs visitor events to Firebase Firestore",
+      "Allows a dashboard user to accept or reject an unknown visitor",
+      "Uses a servo or relay workflow to control door access",
+      "Uses a buzzer and vibration sensor as part of the hardware setup"
+    ],
+    flow: ["Camera + OpenCV", "Visitor event log", "Dashboard decision", "Servo / relay response"],
+    stack: ["Raspberry Pi 4B", "Python", "OpenCV", "Firebase Firestore", "Servo", "Relay", "Buzzer", "SW420"],
+    mark: "PI", color: "yellow", image: "/projects/smart-access.svg", imageAlt: "Illustration of camera face detection, Raspberry Pi control board and an access-controlled door", repo: null
   },
   {
     no: "05", category: "FULL-STACK / SIMULATION", title: "Railway Crossing Control System",
     short: "Flask simulation with railway-gate logic, traffic lights, vehicle queues and event visualisation.",
-    overview: "A Flask-based railway-crossing simulation with a visual control interface and event feedback.",
-    problem: "A crossing controller must coordinate railway movement, road traffic and barrier state in a predictable sequence.",
-    solution: "The simulation brings together gate and barrier logic, traffic lights, vehicle queue formation, an event log and a live graph.",
-    contribution: "Built the Flask interface and the interactive visual elements used to demonstrate crossing behaviour.",
+    overview: "An interactive Flask-based railway-crossing simulation that demonstrates how a road crossing can coordinate traffic signals, waiting vehicles and a railway barrier. The interface visualises the changing crossing state and records events as the simulation runs.",
+    problem: "A railway crossing must coordinate road traffic and train movement. The barrier, traffic lights and vehicle queue need to respond in a controlled order so that the simulated crossing state is clear to the user.",
+    solution: "The Flask application presents a visual crossing scene and applies gate and barrier logic alongside traffic-light states. Vehicles form a queue while the crossing is active, and the interface includes an event log and a live graph to make state changes easier to follow.",
+    features: [
+      "Flask-based interactive simulation interface",
+      "Railway gate and barrier-state logic",
+      "Traffic-light state changes",
+      "Vehicle queue formation near the crossing",
+      "Spike-barrier visual and control logic",
+      "Event log and live graph for simulation feedback"
+    ],
+    flow: ["Train / crossing state", "Signal logic", "Gate + barrier", "Road traffic queue"],
     stack: ["Python", "Flask", "HTML", "CSS", "JavaScript", "Canvas"],
-    mark: "RAIL", color: "pink", repo: null
+    mark: "RAIL", color: "pink", image: "/projects/railway-crossing.svg", imageAlt: "Illustration of railway tracks, crossing barrier, warning lights and waiting vehicles", repo: null
   },
   {
     no: "06", category: "DATA ENGINEERING & ANALYTICS", title: "Mutual Fund Analytics & ETL Pipeline",
     short: "ETL pipeline for NAV data, validation, SQLite storage and fund analytics visualisations.",
-    overview: "An ETL and analytics project for mutual-fund NAV data, with a local data model and visual exploration.",
-    problem: "Fund data needs to be validated and organised before it can be explored consistently across trends and categories.",
-    solution: "The project covers NAV data ingestion, validation and cleaning, a SQLite model, NAV trend exploration, fund correlation and sector-allocation visualisations.",
-    contribution: "The current project record supports the ETL and analytics scope described here; additional implementation details can be added when the repository is available.",
+    overview: "A data-engineering and analytics project that prepares mutual-fund NAV data for exploration. The described workflow covers ingestion, validation and cleaning, a SQLite data model, and visual analysis of NAV trends, fund correlation and sector allocation.",
+    problem: "Financial data from different sources needs to be checked and organised before it can be analysed consistently. Without a repeatable preparation step, trend charts and comparisons may be difficult to maintain.",
+    solution: "The pipeline ingests NAV data, validates and cleans the records, and stores structured data in SQLite. The prepared data can then be explored through NAV trend views, fund-correlation analysis and sector-allocation visualisations.",
+    features: [
+      "NAV data ingestion and ETL preparation",
+      "Data validation and cleaning before analysis",
+      "Structured local storage with SQLite",
+      "NAV trend exploration",
+      "Fund-correlation analysis",
+      "Sector-allocation visualisations"
+    ],
+    flow: ["NAV data", "Validate + clean", "SQLite model", "Analytics charts"],
     stack: ["Python", "Pandas", "NumPy", "SQLAlchemy", "SQLite", "Plotly"],
-    mark: "NAV", color: "lavender", repo: null
+    mark: "NAV", color: "lavender", image: "/projects/mutual-fund-etl.svg", imageAlt: "Illustration of a mutual-fund ETL pipeline with NAV data, database and analytics charts", repo: null
   },
   {
     no: "07", category: "ACADEMIC PROJECT", title: "Hospital Management System",
     short: "Academic software-engineering project documented with project estimation measures.",
-    overview: "An academic software-engineering project documented through standard project estimation measures.",
-    problem: "A project plan needs a transparent estimate of development effort, schedule and staffing.",
-    solution: "The project record uses effort, development time, staff size and productivity as its estimation dimensions.",
-    contribution: "Prepared the project estimation and software-engineering documentation described in the project record.",
+    overview: "An academic hospital-management software project documented alongside a software-engineering estimation exercise. The project record includes size, effort, schedule and staffing figures.",
+    problem: "A software project needs a clear planning basis so the expected size, development effort, delivery duration and staffing can be discussed together.",
+    solution: "The available project record documents 2,750 lines of code (2.75 KLOC), an estimated effort of 4 person-months, a 2-month development duration and a staff size of 4 people. The available description does not specify individual hospital modules, so this case study keeps the functional scope at the system level.",
+    features: [
+      "Hospital-management software project",
+      "Academic software-engineering planning and estimation",
+      "Recorded project size: 2,750 LOC (2.75 KLOC)",
+      "Recorded effort: 4 person-months",
+      "Recorded development duration: 2 months with a staff size of 4"
+    ],
+    flow: ["Project scope", "Size estimate", "Effort + schedule", "Delivery planning"],
     stack: ["Software Engineering", "Project Estimation"],
-    mark: "HMS", color: "cream", repo: null
+    mark: "HMS", color: "cream", image: "/projects/hospital-system.svg", imageAlt: "Illustration of a hospital building paired with software planning and estimation documents", repo: null
   }
 ];
 
@@ -181,7 +235,7 @@ function WorkSpread({ onProject }) {
       <div className="spread-title work-title"><span className="hand-note">a few things I've made</span><h2>Work <em>index.</em></h2></div>
       <div className="project-index-list">
         {projects.map(project => <button type="button" className="project-index-row" key={project.no} onClick={() => onProject(project)}>
-          <span className={"project-mini-mark " + project.color}>{project.mark}</span>
+          <span className={"project-mini-illustration " + project.color}><img src={project.image} alt="" loading="lazy" /></span>
           <span className="project-index-copy"><small>{project.no} · {project.category}</small><strong>{project.title}</strong><span>{project.short}</span></span>
           <ArrowUpRight size={16} />
         </button>)}
@@ -196,7 +250,7 @@ function WorkSpread({ onProject }) {
       </div>
       <span className="highlight-label">A COLLECTION OF CURIOSITY</span>
       <h2 className="work-statement">Small ideas.<br /><em>Real things built.</em></h2>
-      <p>Choose any project from the index. Each entry opens a full project note with the problem, approach, what I built, my contribution and the technologies used.</p>
+      <p>Choose any project from the index. Each entry opens a detailed project note with a visual, the problem, solution, implementation, key features and technologies used.</p>
       <div className="work-stats"><div><strong>07</strong><span>PROJECTS</span></div><div><strong>05</strong><span>CORE AREAS</span></div><div><strong>∞</strong><span>IDEAS</span></div></div>
       <PageFooter number="03" label="WORK · PROJECT NOTES" />
     </section>
@@ -209,22 +263,33 @@ function ProjectSpread({ project, onBack }) {
     <section className="paper-page left-page project-detail-left">
       <div className="page-topline"><span>PROJECT FILE / {project.no}</span><span>{project.category}</span></div>
       <button className="back-link" onClick={onBack}><ArrowLeft size={13} /> BACK TO WORK INDEX</button>
-      <div className="detail-mark-wrap"><div className={"detail-mark " + project.color}>{project.mark}</div><span className="hand-note">project notes · {project.no}</span></div>
+      <figure className="project-detail-image">
+        <img src={project.image} alt={project.imageAlt} />
+        <figcaption>PROJECT VISUAL · {project.no} / 07</figcaption>
+      </figure>
       <h2 className="detail-title">{project.title}</h2>
       <p className="detail-overview">{project.overview}</p>
       <div className="detail-section"><h3>THE PROBLEM</h3><p>{project.problem}</p></div>
-      <div className="detail-section"><h3>THE APPROACH</h3><p>{project.solution}</p></div>
+      <div className="detail-section"><h3>SOLUTION &amp; IMPLEMENTATION</h3><p>{project.solution}</p></div>
       <PageFooter number={project.no} label="PROJECT CASE STUDY · 1 OF 2" />
     </section>
     <section className="paper-page right-page project-detail-right">
-      <div className="page-topline"><span>WHAT I BUILT</span><span>IMPLEMENTATION</span></div>
-      <div className="project-visual-note">
-        <span className="visual-note-mark">✳</span>
-        <span>PROJECT SNAPSHOT</span>
-        <small>Technical overview · {project.no}</small>
+      <div className="page-topline"><span>PROJECT BREAKDOWN</span><span>HOW IT WORKS</span></div>
+      <div className="project-visual-note project-workflow-visual">
+        <span className="workflow-heading">SYSTEM WORKFLOW</span>
+        <div className="workflow-steps">
+          {project.flow.map((step, index) => <React.Fragment key={step}>
+            <span className="workflow-step"><small>0{index + 1}</small>{step}</span>
+            {index < project.flow.length - 1 && <ArrowRight className="workflow-arrow" size={15} />}
+          </React.Fragment>)}
+        </div>
+        <small className="workflow-caption">A simplified view of the project flow</small>
       </div>
-      <div className="detail-section contribution"><h3>MY CONTRIBUTION</h3><p>{project.contribution}</p></div>
-      <div className="detail-stack"><h3>BUILT WITH</h3><div className="skill-tags">{project.stack.map(item => <span key={item}>{item}</span>)}</div></div>
+      <div className="detail-features">
+        <h3>PROJECT FEATURES</h3>
+        <ul>{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
+      </div>
+      <div className="detail-stack"><h3>TECHNOLOGIES USED</h3><div className="skill-tags">{project.stack.map(item => <span key={item}>{item}</span>)}</div></div>
       {project.repo ? <a className="repo-button" href={project.repo} target="_blank" rel="noreferrer"><Github size={15} /> GITHUB REPOSITORY <ArrowUpRight size={13} /></a> : <span className="repo-placeholder">PROJECT DETAILS · REPOSITORY LINK NOT ADDED</span>}
       <button className="next-project-link" onClick={onBack}><ArrowLeft size={13} /> RETURN TO THE PROJECT INDEX</button>
       <PageFooter number={project.no} label="PROJECT CASE STUDY · 2 OF 2" />

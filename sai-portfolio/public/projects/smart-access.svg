@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" role="img" aria-label="Raspberry Pi smart access control with face detection and dashboard approval">
+<defs>
+  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.8" fill="#b9aa91" opacity=".34"/></pattern>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9eb"/><stop offset="1" stop-color="#eee3cf"/></linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="7" dy="9" stdDeviation="5" flood-color="#544833" flood-opacity=".18"/></filter>
+</defs>
+<rect x="8" y="8" width="984" height="524" rx="26" fill="url(#paper)" stroke="#cdbda2" stroke-width="4"/>
+<rect x="8" y="8" width="984" height="524" rx="26" fill="url(#dots)"/>
+<path d="M34 48h170" stroke="#d76b45" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+
+<g filter="url(#shadow)">
+ <rect x="54" y="122" width="205" height="276" rx="19" fill="#d5e5d7" stroke="#34332b" stroke-width="5"/>
+ <rect x="88" y="152" width="137" height="95" rx="12" fill="#313b40" stroke="#34332b" stroke-width="4"/>
+ <circle cx="156" cy="199" r="34" fill="#b5d0d2" stroke="#20292b" stroke-width="4"/><circle cx="156" cy="199" r="17" fill="#3b5f69"/>
+ <path d="M110 165h14M188 165h15M110 232h14M188 232h15" stroke="#fff1d6" stroke-width="5" stroke-linecap="round"/>
+ <text x="156" y="292" text-anchor="middle" font-size="23" font-family="monospace" fill="#34332b">Raspberry Pi</text>
+ <rect x="87" y="321" width="138" height="44" rx="8" fill="#f8edcf" stroke="#34332b" stroke-width="3"/><text x="156" y="349" text-anchor="middle" font-size="17" font-family="monospace" fill="#34332b">OPENCV</text>
+</g>
+<path d="M270 260H370" stroke="#bc754c" stroke-width="8" stroke-linecap="round"/><path d="M349 239l24 21-24 21" fill="none" stroke="#bc754c" stroke-width="8" stroke-linejoin="round"/>
+<g filter="url(#shadow)">
+ <rect x="393" y="105" width="248" height="296" rx="20" fill="#fff9ed" stroke="#34332b" stroke-width="5"/>
+ <rect x="413" y="128" width="207" height="36" rx="8" fill="#d7e5ec"/><text x="516" y="152" text-anchor="middle" font-size="18" font-family="monospace" fill="#34332b">VISITOR REVIEW</text>
+ <rect x="425" y="185" width="180" height="106" rx="12" fill="#eee6d6" stroke="#716b5e" stroke-width="3"/>
+ <circle cx="515" cy="221" r="22" fill="#d99a73"/><path d="M473 273q42-56 84 0" fill="#d99a73" stroke="#34332b" stroke-width="3"/>
+ <path d="M446 196h20v-11M584 196h-20v-11M446 280h20v11M584 280h-20v11" stroke="#7ca58a" stroke-width="4" fill="none"/>
+ <rect x="426" y="315" width="80" height="39" rx="8" fill="#d5e8d6" stroke="#34332b" stroke-width="2"/><text x="466" y="340" text-anchor="middle" font-size="15" font-family="monospace" fill="#34332b">ACCEPT</text>
+ <rect x="516" y="315" width="89" height="39" rx="8" fill="#f0d2c5" stroke="#34332b" stroke-width="2"/><text x="560" y="340" text-anchor="middle" font-size="15" font-family="monospace" fill="#34332b">REJECT</text>
+</g>
+<path d="M653 260H727" stroke="#bc754c" stroke-width="8" stroke-linecap="round"/><path d="M706 239l24 21-24 21" fill="none" stroke="#bc754c" stroke-width="8" stroke-linejoin="round"/>
+<g filter="url(#shadow)"><rect x="750" y="157" width="200" height="208" rx="18" fill="#e7d9c8" stroke="#34332b" stroke-width="5"/>
+ <rect x="778" y="187" width="144" height="145" rx="7" fill="#b17b54" stroke="#34332b" stroke-width="4"/><circle cx="900" cy="258" r="7" fill="#f1df8b"/>
+ <path d="M800 187v145M846 187v145" stroke="#d9b58e" stroke-width="4"/>
+ <rect x="878" y="222" width="31" height="70" rx="6" fill="#5c8c69" stroke="#34332b" stroke-width="3"/>
+ <text x="850" y="389" text-anchor="middle" font-size="16" font-family="monospace" fill="#34332b">SERVO LOCK</text>
+</g>
+
+<path d="M875 488l78 0" stroke="#d76b45" stroke-width="7" stroke-linecap="round" opacity=".65"/>
+</svg>

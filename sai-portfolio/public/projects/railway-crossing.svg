@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" role="img" aria-label="Railway crossing simulation with warning signals barrier and vehicle queue">
+<defs>
+  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.8" fill="#b9aa91" opacity=".34"/></pattern>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9eb"/><stop offset="1" stop-color="#eee3cf"/></linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="7" dy="9" stdDeviation="5" flood-color="#544833" flood-opacity=".18"/></filter>
+</defs>
+<rect x="8" y="8" width="984" height="524" rx="26" fill="url(#paper)" stroke="#cdbda2" stroke-width="4"/>
+<rect x="8" y="8" width="984" height="524" rx="26" fill="url(#dots)"/>
+<path d="M34 48h170" stroke="#d76b45" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+
+<path d="M85 120l260 330M180 90l260 360M275 60l260 360" stroke="#665d50" stroke-width="18" stroke-linecap="round"/>
+<path d="M110 110l260 330M205 80l260 360M300 50l260 360" stroke="#c3b69f" stroke-width="5" stroke-dasharray="12 18"/>
+<path d="M55 410L490 130M95 455L530 175" stroke="#34332b" stroke-width="8"/>
+<g filter="url(#shadow)">
+ <rect x="570" y="94" width="350" height="335" rx="20" fill="#fff9ed" stroke="#34332b" stroke-width="5"/>
+ <rect x="599" y="125" width="292" height="47" rx="9" fill="#e8d7bb"/><text x="745" y="155" text-anchor="middle" font-size="20" font-family="monospace" fill="#34332b">CROSSING CONTROL</text>
+ <circle cx="640" cy="226" r="28" fill="#d94c43" stroke="#34332b" stroke-width="4"/><circle cx="640" cy="297" r="28" fill="#efcf5b" stroke="#34332b" stroke-width="4"/><circle cx="640" cy="368" r="28" fill="#7ca58a" stroke="#34332b" stroke-width="4"/>
+ <path d="M690 215h174M690 284h174M690 354h174" stroke="#b8ad98" stroke-width="7" stroke-linecap="round"/>
+ <path d="M690 215h125" stroke="#d94c43" stroke-width="7" stroke-linecap="round"/><path d="M690 284h80" stroke="#dbb84c" stroke-width="7" stroke-linecap="round"/><path d="M690 354h155" stroke="#7ca58a" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g filter="url(#shadow)">
+ <rect x="355" y="305" width="126" height="55" rx="12" fill="#d8e3e9" stroke="#34332b" stroke-width="4"/><circle cx="385" cy="365" r="13" fill="#34332b"/><circle cx="454" cy="365" r="13" fill="#34332b"/>
+ <rect x="255" y="385" width="126" height="55" rx="12" fill="#f1d7b2" stroke="#34332b" stroke-width="4"/><circle cx="285" cy="445" r="13" fill="#34332b"/><circle cx="354" cy="445" r="13" fill="#34332b"/>
+</g>
+<path d="M565 450H921" stroke="#bc754c" stroke-width="10" stroke-linecap="round"/><path d="M575 442l-10 8 10 8" fill="none" stroke="#bc754c" stroke-width="5"/>
+<text x="70" y="495" font-size="20" font-family="monospace" fill="#756c5b">TRAFFIC SIGNALS · GATE LOGIC · VEHICLE QUEUE</text>
+
+<path d="M875 488l78 0" stroke="#d76b45" stroke-width="7" stroke-linecap="round" opacity=".65"/>
+</svg>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" role="img" aria-label="Modbus RTU energy meter connected to a live monitoring dashboard">
+<defs>
+  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.8" fill="#b9aa91" opacity=".34"/></pattern>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9eb"/><stop offset="1" stop-color="#eee3cf"/></linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="7" dy="9" stdDeviation="5" flood-color="#544833" flood-opacity=".18"/></filter>
+</defs>
+<rect x="8" y="8" width="984" height="524" rx="26" fill="url(#paper)" stroke="#cdbda2" stroke-width="4"/>
+<rect x="8" y="8" width="984" height="524" rx="26" fill="url(#dots)"/>
+<path d="M34 48h170" stroke="#d76b45" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+
+<g filter="url(#shadow)">
+ <rect x="48" y="140" width="240" height="255" rx="20" fill="#d9ddd1" stroke="#34332b" stroke-width="6"/>
+ <rect x="77" y="177" width="180" height="98" rx="10" fill="#a9c99a" stroke="#34332b" stroke-width="4"/>
+ <text x="167" y="213" text-anchor="middle" font-size="21" font-family="monospace" fill="#24362b">EM6400</text>
+ <text x="167" y="247" text-anchor="middle" font-size="25" font-family="monospace" fill="#24362b">V · A · kW</text>
+ <circle cx="105" cy="333" r="15" fill="#eee7d7" stroke="#34332b" stroke-width="4"/><circle cx="167" cy="333" r="15" fill="#eee7d7" stroke="#34332b" stroke-width="4"/><circle cx="229" cy="333" r="15" fill="#eee7d7" stroke="#34332b" stroke-width="4"/>
+</g>
+<path d="M303 269H410" stroke="#bc754c" stroke-width="9" stroke-linecap="round"/><path d="M387 247l25 22-25 22" fill="none" stroke="#bc754c" stroke-width="8" stroke-linejoin="round"/>
+<g filter="url(#shadow)">
+ <rect x="430" y="165" width="170" height="205" rx="17" fill="#d4d9ef" stroke="#34332b" stroke-width="5"/>
+ <rect x="458" y="190" width="114" height="26" rx="7" fill="#f9f1df"/><rect x="458" y="235" width="114" height="26" rx="7" fill="#f9f1df"/><rect x="458" y="280" width="114" height="26" rx="7" fill="#f9f1df"/>
+ <text x="515" y="209" text-anchor="middle" font-size="15" font-family="monospace" fill="#34332b">NODE.JS</text><text x="515" y="254" text-anchor="middle" font-size="15" font-family="monospace" fill="#34332b">SOCKET.IO</text><text x="515" y="299" text-anchor="middle" font-size="15" font-family="monospace" fill="#34332b">SQLITE</text>
+</g>
+<path d="M613 269H690" stroke="#bc754c" stroke-width="9" stroke-linecap="round"/><path d="M667 247l25 22-25 22" fill="none" stroke="#bc754c" stroke-width="8" stroke-linejoin="round"/>
+<g filter="url(#shadow)">
+ <rect x="710" y="116" width="244" height="295" rx="17" fill="#222b35" stroke="#34332b" stroke-width="5"/>
+ <rect x="730" y="138" width="204" height="42" rx="8" fill="#3e5965"/><text x="832" y="165" text-anchor="middle" font-size="18" font-family="monospace" fill="#fff8e8">LIVE MONITOR</text>
+ <path d="M739 331l33-38 34 14 34-63 38 22 39-58" stroke="#6ed6a0" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M739 345h188M739 220h188" stroke="#66727b" stroke-width="2" opacity=".7"/>
+ <rect x="740" y="365" width="78" height="22" rx="6" fill="#385467"/><rect x="832" y="365" width="95" height="22" rx="6" fill="#385467"/>
+</g>
+<text x="50" y="460" font-size="21" font-family="monospace" fill="#756c5b">RS-485 / MODBUS RTU · LIVE READINGS · HISTORICAL DATA</text>
+
+<path d="M875 488l78 0" stroke="#d76b45" stroke-width="7" stroke-linecap="round" opacity=".65"/>
+</svg>
